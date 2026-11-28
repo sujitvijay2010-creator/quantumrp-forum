@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum RP | Forum — Server | EN #1</title>
+    <style>
+        /* ============================================================
+           Reset & Crisp White + Crimson Red Theme Variables
+           ============================================================ */
+        :root {
+            --bg-canvas: #f4f5f7;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-hover: #fef2f2;
+            --border-light: #e2e8f0;
+            --border-card: #dbe1e8;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --red-primary: #dc2626;
+            --red-dark: #b91c1c;
+            --red-deep: #991b1b;
+            --red-soft: #fef2f2;
+            --red-border: #fecaca;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.24);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            line-height: 1.45;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 78px;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* ============================================================
+           Layout Containers & Header (White + Bold Crimson Red)
+           ============================================================ */
+        .container {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .site-header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-top-strip {
+            height: 4px;
+            background: linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #ef4444 100%);
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 11px;
+            padding-bottom: 11px;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .brand-emblem {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.32);
+            flex-shrink: 0;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand-name {
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: 0.03em;
+            color: var(--text-primary);
+        }
+
+        .brand-server-pill {
+            background-color: var(--red-soft);
+            color: var(--red-primary);
+            border: 1px solid var(--red-border);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        /* Sub-navigation Strip */
+        .subnav-bar {
+            background-color: #fafafa;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .subnav-inner {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding-top: 6px;
+            padding-bottom: 6px;
+        }
+
+        .subnav-tab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .subnav-tab:hover {
+            color: var(--red-primary);
+            background: var(--red-soft);
+        }
+
+        .subnav-tab.active {
+            background: var(--red-primary);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(220, 38, 38, 0.25);
+        }
+
+        .subnav-tab.att-tab {
+            color: #047857;
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .subnav-tab.owner-tab {
+            color: #92400e;
+            background: #fffbeb;
+            border-color: #fcd34d;
+            font-weight: 700;
+        }
+
+        .subnav-tab.owner-tab.active {
+            background: #d97706;
+            color: #ffffff;
+            border-color: #b45309;
+        }
+
+        /* ============================================================
+           Buttons & Form Inputs
+           ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-red {
+            background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+            color: #ffffff;
+            border-color: #b91c1c;
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(220, 38, 38, 0.25);
+        }
+
+        .btn-red:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .btn-white {
+            background: #ffffff;
+            color: var(--text-primary);
+            border-color: #cbd5e1;
+        }
+
+        .btn-white:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn-soft-red {
+            background: var(--red-soft);
+            color: var(--red-dark);
+            border-color: var(--red-border);
+            font-weight: 700;
+        }
+
+        .btn-soft-red:hover:not(:disabled) {
+            background: #fee2e2;
+        }
+
+        .btn-emerald {
+            background: #059669;
+            color: #ffffff;
+            border-color: #047857;
+            font-weight: 700;
+        }
+
+        .btn-emerald:hover:not(:disabled) {
+            background: #047857;
+        }
+
+        .btn-amber {
+            background: #d97706;
+            color: #ffffff;
+            border-color: #b45309;
+            font-weight: 700;
+        }
+
+        .btn-amber:hover:not(:disabled) {
+            background: #b45309;
+        }
+
+        .btn-slate {
+            background: #475569;
+            color: #ffffff;
+            border-color: #334155;
+        }
+
+        .btn-sm {
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            color: var(--text-primary);
+            padding: 8px 11px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--red-primary);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        }
+
+        /* ============================================================
+           Main Content, Cards & Forum Category Blocks
+           ============================================================ */
+        .main-wrapper {
+            flex: 1;
+            padding-top: 18px;
+            padding-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .page-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .page-title {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .page-subtitle {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .action-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-link {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--red-primary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .breadcrumb-link:hover {
+            text-decoration: underline;
+        }
+
+        .forum-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-top: 3px solid var(--red-primary);
+            border-radius: 6px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .forum-card-header {
+            background: linear-gradient(90deg, #fff5f5 0%, #ffffff 100%);
+            border-bottom: 1px solid var(--border-light);
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .forum-card-title {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--red-deep);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-badge {
+            background: var(--red-primary);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: 0.03em;
+        }
+
+        /* Forum Node Rows */
+        .node-row {
+            padding: 13px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #ffffff;
+            transition: background-color 0.15s ease;
+        }
+
+        .node-row:hover {
+            background: #fffafa;
+        }
+
+        .node-row + .node-row {
+            border-top: 1px solid var(--border-light);
+        }
+
+        @media (min-width: 768px) {
+            .node-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+        }
+
+        .node-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .node-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #94a3b8;
+        }
+
+        .node-icon.has-posts {
+            background: var(--red-soft);
+            border-color: var(--red-border);
+            color: var(--red-primary);
+        }
+
+        .node-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .node-title-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .node-title-btn:hover {
+            color: var(--red-primary);
+            text-decoration: underline;
+        }
+
+        .node-desc {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .node-stats {
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .node-stats strong {
+            color: var(--text-primary);
+        }
+
+        .node-latest {
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-light);
+            font-size: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .node-latest {
+                width: 260px;
+                flex-shrink: 0;
+                padding-top: 0;
+                padding-left: 14px;
+                border-top: none;
+                border-left: 1px solid var(--border-light);
+            }
+        }
+
+        /* ============================================================
+           Badges, Role Pills & Thread Views
+           ============================================================ */
+        .tag-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.3;
+            vertical-align: middle;
+        }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+            line-height: 1.35;
+        }
+
+        .role-pill.owner-pill {
+            border: 1px solid #f59e0b;
+            box-shadow: 0 1px 5px rgba(217, 119, 6, 0.35);
+        }
+
+        .thread-row {
+            padding: 13px 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            background: #ffffff;
+        }
+
+        .thread-row:hover {
+            background: #fffafa;
+        }
+
+        .thread-row + .thread-row {
+            border-top: 1px solid var(--border-light);
+        }
+
+        .avatar-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .post-card {
+            background: #ffffff;
+            border: 1px solid var(--border-card);
+            border-radius: 6px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .post-header {
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border-light);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .post-body {
+            padding: 16px;
+            font-size: 14px;
+            color: #1e293b;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .locked-banner {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ============================================================
+           Attendance Progress Bar & History
+           ============================================================ */
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* ============================================================
+           Footer & Sticky Bottom Bar with Live Sync Badge
+           ============================================================ */
+        .site-footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 24px;
+        }
+
+        .footer-inner {
+            padding-top: 14px;
+            padding-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .sticky-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            border-top: 2px solid var(--red-primary);
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
+            padding: 8px 0;
+        }
+
+        .sticky-bar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .sync-badge.connecting {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+
+        .sync-badge.offline {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+        }
+
+        .sync-badge.connecting .sync-dot {
+            background: #f59e0b;
+        }
+
+        .sync-badge.offline .sync-dot {
+            background: #dc2626;
+        }
+
+        /* ============================================================
+           Modal & Toast Notifications
+           ============================================================ */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            color: var(--text-primary);
+            border: 1px solid var(--border-card);
+            border-top: 4px solid var(--red-primary);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 18px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            line-height: 1;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0 4px;
+        }
+
+        .modal-close:hover {
+            color: var(--red-primary);
+        }
+
+        .acp-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .acp-box-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 11px;
+            margin-bottom: 10px;
+        }
+
+        .acp-box-section.red-tint {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .acp-list-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 68px;
+            right: 16px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            background: #0f172a;
+            color: #ffffff;
+            border-left: 4px solid #10b981;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            transition: opacity 0.2s ease;
+        }
+
+        .toast-item.error {
+            background: #991b1b;
+            border-left-color: #fca5a5;
+        }
+
+        @media (max-width: 600px) {
+            .brand-subtitle { display: none; }
+            .page-title { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Crisp White + Red Top Navigation Header -->
+    <header class="site-header">
+        <div class="header-top-strip"></div>
+        <div class="container header-main">
+            <a href="#home" onclick="event.preventDefault(); navigate('home')" class="brand-link">
+                <div class="brand-emblem">Q</div>
+                <div>
+                    <div class="brand-title-row">
+                        <span class="brand-name">QUANTUM RP</span>
+                        <span class="brand-server-pill">SERVER | EN #1</span>
+                    </div>
+                    <div class="brand-subtitle">Official RolePlay Community &amp; Applications Forum</div>
+                </div>
+            </a>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+                <div id="header-auth-controls" style="display:flex; align-items:center; gap:6px;"></div>
+                <button onclick="openSearchModal()" title="Search Forum" class="btn btn-white" style="padding:7px 9px;">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Secondary Sub-navigation Strip -->
+        <nav class="subnav-bar">
+            <div class="container subnav-inner">
+                <button onclick="navigate('home')" id="tab-home" class="subnav-tab active">Forums</button>
+                <button onclick="navigate('node', 'app-admins')" id="tab-apps" class="subnav-tab">Applications</button>
+                <button onclick="navigate('node', 'comp-players')" id="tab-comps" class="subnav-tab">Complaints</button>
+                <button onclick="navigate('whats-new')" id="tab-new" class="subnav-tab">What's new</button>
+                <span id="subnav-extra-tabs" style="display:inline-flex; align-items:center; gap:6px;"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Forum Content -->
+    <main id="main-content" class="container main-wrapper"></main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="width:8px; height:8px; border-radius:50%; background:#dc2626; display:inline-block;"></span>
+                <strong style="color:#0f172a;">Quantum RP</strong>
+                <span>&mdash; Server | EN #1</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+                <button onclick="navigate('node', 'rules')" class="breadcrumb-link">Terms and rules</button>
+                <button onclick="navigate('node', 'faq')" class="breadcrumb-link">FAQ</button>
+                <button onclick="navigate('home')" class="breadcrumb-link">Forums</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky White & Red Bottom Session Bar with Live Sync Status -->
+    <div class="sticky-bottom-bar">
+        <div class="container sticky-bar-inner">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="sync-status-badge" class="sync-badge connecting">
+                    <span class="sync-dot"></span>
+                    <span id="sync-status-text">Connecting...</span>
+                </span>
+                <div id="sticky-user-info" style="display:flex; align-items:center; gap:8px;"></div>
+            </div>
+            <div id="sticky-user-actions" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+    </div>
+
+    <!-- Universal Modal Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            getDocs,
+            onSnapshot,
+            collection
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ============================================================
+        // Safe In-Memory Session Store (No localStorage dependency)
+        // ============================================================
+        let currentSessionUsername = null;
+        let currentRoute = { view: 'home', id: null };
+        let cloudReady = false;
+        let firestoreDb = null;
+        let firebaseUser = null;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'quantum-rp-en1-forum';
+
+        // ============================================================
+        // Default Clean State (English Server #1 Only, Zero Old Posts)
+        // ============================================================
+        function createDefaultDB() {
+            return {
+                categories: [
+                    {
+                        id: 'cat-qrp-mobile',
+                        title: 'Quantum RP Mobile',
+                        badge: 'Information',
+                        order: 1,
+                        nodes: [
+                            { id: 'rules', title: 'Server and Forum Rules', desc: 'Official project guidelines, general rules, and forum regulations for Quantum RP.', staffOnly: true },
+                            { id: 'faq', title: 'Frequently asked questions (FAQ)', desc: 'Account setup, gameplay guides, and common answers for Server | EN #1 players.', staffOnly: false },
+                            { id: 'tech', title: 'Technical section', desc: 'Report bugs, launcher issues, or technical problems on Server | EN #1.', staffOnly: false }
+                        ]
+                    },
+                    {
+                        id: 'cat-en1',
+                        title: 'Server | EN #1',
+                        badge: 'English Server',
+                        order: 2,
+                        nodes: [
+                            { id: 'app-admins', title: 'Application for admins', desc: 'Apply to join the Server | EN #1 Administration team.', staffOnly: false },
+                            { id: 'app-assistants', title: 'Application for assistants', desc: 'Submit your application to become a Server | EN #1 Assistant.', staffOnly: false },
+                            { id: 'app-leaders', title: 'Application for leaders', desc: 'Apply for leadership of State or Crime organizations on Server | EN #1.', staffOnly: false },
+                            { id: 'archive', title: 'Archive', desc: 'Reviewed and closed applications archive.', staffOnly: true },
+                            { id: 'comp-players', title: 'Complaints about players', desc: 'Report rule violations committed by players on Server | EN #1.', staffOnly: false },
+                            { id: 'comp-admins', title: 'Complaints about administrators', desc: 'Submit formal complaints or appeals regarding administrator decisions.', staffOnly: false },
+                            { id: 'ban-appeals', title: 'Ban appeals', desc: 'Request an unban review or punishment reduction on Server | EN #1.', staffOnly: false },
+                            { id: 'biographies', title: 'Approved Biographies', desc: 'Submit and view approved character RolePlay biographies.', staffOnly: false },
+                            { id: 'unofficial-orgs', title: 'Unofficial Organizations', desc: 'Register and manage unofficial families and organizations on EN #1.', staffOnly: false }
+                        ]
+                    }
+                ],
+                users: [
+                    { username: 'Admin', password: '123', role: 'Project Manager', banned: false }
+                ],
+                roles: [
+                    { name: 'Project Manager', color: '#b91c1c', rank: 5, can_post: true, can_reply: true, can_tag: true, can_lock: true, can_delete: true, can_attendance: true, is_admin: true, is_owner: true },
+                    { name: 'Senior administrator', color: '#ec4899', rank: 4, can_post: true, can_reply: true, can_tag: true, can_lock: true, can_delete: true, can_attendance: true, is_admin: true, is_owner: false },
+                    { name: 'Administrator', color: '#f59e0b', rank: 3, can_post: true, can_reply: true, can_tag: true, can_lock: true, can_delete: true, can_attendance: true, is_admin: true, is_owner: false },
+                    { name: 'Assistant', color: '#10b981', rank: 2, can_post: true, can_reply: true, can_tag: true, can_lock: false, can_delete: false, can_attendance: false, is_admin: false, is_owner: false },
+                    { name: 'Player', color: '#3b82f6', rank: 1, can_post: true, can_reply: true, can_tag: false, can_lock: false, can_delete: false, can_attendance: false, is_admin: false, is_owner: false }
+                ],
+                tags: [
+                    { name: 'Pending review', bg: '#eab308', text: '#111111', order: 1 },
+                    { name: 'On consideration', bg: '#2563eb', text: '#ffffff', order: 2 },
+                    { name: 'Reviewed', bg: '#16a34a', text: '#ffffff', order: 3 },
+                    { name: 'Important', bg: '#dc2626', text: '#ffffff', order: 4 },
+                    { name: 'Rejected', bg: '#64748b', text: '#ffffff', order: 5 }
+                ],
+                threads: [],
+                attendance: {}
+            };
+        }
+
+        let db = createDefaultDB();
+
+        // ============================================================
+        // Firestore Public Collection Helpers (Rule 1 Strict Paths)
+        // ============================================================
+        function pubCol(name) {
+            return collection(firestoreDb, 'artifacts', appId, 'public', 'data', name);
+        }
+
+        function pubDoc(name, id) {
+            return doc(firestoreDb, 'artifacts', appId, 'public', 'data', name, String(id));
+        }
+
+        function safeDocId(str) {
+            return encodeURIComponent(String(str).trim().toLowerCase()).replace(/%/g, '_');
+        }
+
+        function setSyncBadge(state, label) {
+            const badge = document.getElementById('sync-status-badge');
+            const text = document.getElementById('sync-status-text');
+            if (!badge || !text) return;
+            badge.className = 'sync-badge' + (state === 'connecting' ? ' connecting' : state === 'offline' ? ' offline' : '');
+            text.textContent = label;
+        }
+
+        // ============================================================
+        // Initialize Firebase Auth & Real-Time Firestore Listeners
+        // ============================================================
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    setSyncBadge('offline', 'Local Session');
+                    return;
+                }
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                firestoreDb = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    firebaseUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    firebaseUser = cred.user;
+                }
+
+                if (!firebaseUser) {
+                    setSyncBadge('offline', 'Auth Offline');
+                    return;
+                }
+
+                await seedInitialCloudDataIfEmpty();
+                attachRealtimeListeners();
+                cloudReady = true;
+                setSyncBadge('live', 'Live Sync');
+            } catch (err) {
+                console.error('Cloud sync initialization fallback:', err);
+                setSyncBadge('offline', 'Local Mode');
+            }
+        }
+
+        async function seedInitialCloudDataIfEmpty() {
+            if (!firebaseUser) return;
+            const defaults = createDefaultDB();
+
+            // 1. Seed Roles if empty
+            const rolesSnap = await getDocs(pubCol('qrp_roles'));
+            if (rolesSnap.empty) {
+                for (const r of defaults.roles) {
+                    await setDoc(pubDoc('qrp_roles', safeDocId(r.name)), r);
+                }
+            }
+
+            // 2. Seed Root Admin (Project Manager) if missing
+            const usersSnap = await getDocs(pubCol('qrp_users'));
+            const hasAdmin = usersSnap.docs.some(d => (d.data().username || '').toLowerCase() === 'admin');
+            if (!hasAdmin) {
+                await setDoc(pubDoc('qrp_users', 'admin'), defaults.users[0]);
+            }
+
+            // 3. Seed Categories if empty
+            const catsSnap = await getDocs(pubCol('qrp_categories'));
+            if (catsSnap.empty) {
+                for (const c of defaults.categories) {
+                    await setDoc(pubDoc('qrp_categories', c.id), c);
+                }
+            }
+
+            // 4. Seed Tags if empty
+            const tagsSnap = await getDocs(pubCol('qrp_tags'));
+            if (tagsSnap.empty) {
+                for (const t of defaults.tags) {
+                    await setDoc(pubDoc('qrp_tags', safeDocId(t.name)), t);
+                }
+            }
+        }
+
+        function attachRealtimeListeners() {
+            if (!firebaseUser) return;
+
+            // Categories Listener
+            onSnapshot(pubCol('qrp_categories'), (snap) => {
+                const list = snap.docs.map(d => d.data());
+                list.sort((a, b) => (a.order || 99) - (b.order || 99));
+                if (list.length > 0) db.categories = list;
+                renderChrome();
+                renderPage();
+            }, (err) => console.error('Categories snapshot error:', err));
+
+            // Users Listener
+            onSnapshot(pubCol('qrp_users'), (snap) => {
+                const list = snap.docs.map(d => d.data());
+                if (list.length > 0) db.users = list;
+                // Check if active logged-in user got banned or role-updated remotely
+                if (currentSessionUsername) {
+                    const active = db.users.find(u => u.username.toLowerCase() === currentSessionUsername.toLowerCase());
+                    if (!active || active.banned) {
+                        currentSessionUsername = null;
+                        toast('Your session ended or your account was banned.', true);
+                    }
+                }
+                renderChrome();
+                renderPage();
+            }, (err) => console.error('Users snapshot error:', err));
+
+            // Roles Listener
+            onSnapshot(pubCol('qrp_roles'), (snap) => {
+                const list = snap.docs.map(d => d.data());
+                list.sort((a, b) => (b.rank || 0) - (a.rank || 0));
+                if (list.length > 0) db.roles = list;
+                renderChrome();
+                renderPage();
+            }, (err) => console.error('Roles snapshot error:', err));
+
+            // Tags Listener
+            onSnapshot(pubCol('qrp_tags'), (snap) => {
+                const list = snap.docs.map(d => d.data());
+                list.sort((a, b) => (a.order || 99) - (b.order || 99));
+                if (list.length > 0) db.tags = list;
+                renderPage();
+            }, (err) => console.error('Tags snapshot error:', err));
+
+            // Threads Listener
+            onSnapshot(pubCol('qrp_threads'), (snap) => {
+                const list = snap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        ...data,
+                        replies: Array.isArray(data.replies) ? data.replies : []
+                    };
+                });
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                db.threads = list;
+                renderPage();
+            }, (err) => console.error('Threads snapshot error:', err));
+
+            // Attendance Listener
+            onSnapshot(pubCol('qrp_attendance'), (snap) => {
+                const attMap = {};
+                snap.docs.forEach(d => {
+                    const data = d.data();
+                    if (data && data.date) {
+                        attMap[data.date] = data.records || {};
+                    }
+                });
+                db.attendance = attMap;
+                if (currentRoute.view === 'attendance-report') {
+                    renderPage();
+                }
+            }, (err) => console.error('Attendance snapshot error:', err));
+        }
+
+        // ============================================================
+        // Cloud Write Helpers (Syncs Immediately + Updates Local State)
+        // ============================================================
+        async function cloudSaveUser(userObj) {
+            const idx = db.users.findIndex(u => u.username.toLowerCase() === userObj.username.toLowerCase());
+            if (idx >= 0) db.users[idx] = userObj;
+            else db.users.push(userObj);
+
+            if (cloudReady && firebaseUser) {
+                await setDoc(pubDoc('qrp_users', safeDocId(userObj.username)), userObj);
+            }
+        }
+
+        async function cloudDeleteUser(username) {
+            db.users = db.users.filter(u => u.username.toLowerCase() !== username.toLowerCase());
+            if (cloudReady && firebaseUser) {
+                await deleteDoc(pubDoc('qrp_users', safeDocId(username)));
+            }
+        }
+
+        async function cloudSaveCategory(catObj) {
+            const idx = db.categories.findIndex(c => c.id === catObj.id);
+            if (idx >= 0) db.categories[idx] = catObj;
+            else db.categories.push(catObj);
+
+            if (cloudReady && firebaseUser) {
+                await setDoc(pubDoc('qrp_categories', catObj.id), catObj);
+            }
+        }
+
+        async function cloudDeleteCategory(catId) {
+            db.categories = db.categories.filter(c => c.id !== catId);
+            if (cloudReady && firebaseUser) {
+                await deleteDoc(pubDoc('qrp_categories', catId));
+            }
+        }
+
+        async function cloudSaveRole(roleObj, origName = null) {
+            if (origName && origName !== roleObj.name) {
+                db.roles = db.roles.filter(r => r.name !== origName);
+                if (cloudReady && firebaseUser) {
+                    await deleteDoc(pubDoc('qrp_roles', safeDocId(origName)));
+                }
+                for (const u of db.users) {
+                    if (u.role === origName) {
+                        u.role = roleObj.name;
+                        await cloudSaveUser(u);
+                    }
+                }
+            }
+            const idx = db.roles.findIndex(r => r.name === roleObj.name);
+            if (idx >= 0) db.roles[idx] = roleObj;
+            else db.roles.push(roleObj);
+            db.roles.sort((a, b) => (b.rank || 0) - (a.rank || 0));
+
+            if (cloudReady && firebaseUser) {
+                await setDoc(pubDoc('qrp_roles', safeDocId(roleObj.name)), roleObj);
+            }
+        }
+
+        async function cloudDeleteRole(roleName) {
+            db.roles = db.roles.filter(r => r.name !== roleName);
+            for (const u of db.users) {
+                if (u.role === roleName) {
+                    u.role = 'Player';
+                    await cloudSaveUser(u);
+                }
+            }
+            if (cloudReady && firebaseUser) {
+                await deleteDoc(pubDoc('qrp_roles', safeDocId(roleName)));
+            }
+        }
+
+        async function cloudSaveTag(tagObj, origName = null) {
+            if (origName && origName !== tagObj.name) {
+                db.tags = db.tags.filter(t => t.name !== origName);
+                if (cloudReady && firebaseUser) {
+                    await deleteDoc(pubDoc('qrp_tags', safeDocId(origName)));
+                }
+                for (const th of db.threads) {
+                    if (th.tag === origName) {
+                        th.tag = tagObj.name;
+                        await cloudSaveThread(th);
+                    }
+                }
+            }
+            const idx = db.tags.findIndex(t => t.name === tagObj.name);
+            if (idx >= 0) db.tags[idx] = tagObj;
+            else db.tags.push(tagObj);
+
+            if (cloudReady && firebaseUser) {
+                await setDoc(pubDoc('qrp_tags', safeDocId(tagObj.name)), tagObj);
+            }
+        }
+
+        async function cloudDeleteTag(tagName) {
+            db.tags = db.tags.filter(t => t.name !== tagName);
+            if (cloudReady && firebaseUser) {
+                await deleteDoc(pubDoc('qrp_tags', safeDocId(tagName)));
+            }
+        }
+
+        async function cloudSaveThread(threadObj) {
+            const idx = db.threads.findIndex(t => t.id === threadObj.id);
+            if (idx >= 0) db.threads[idx] = threadObj;
+            else db.threads.unshift(threadObj);
+
+            if (cloudReady && firebaseUser) {
+                await setDoc(pubDoc('qrp_threads', threadObj.id), threadObj);
+            }
+        }
+
+        async function cloudDeleteThread(threadId) {
+            db.threads = db.threads.filter(t => t.id !== threadId);
+            if (cloudReady && firebaseUser) {
+                await deleteDoc(pubDoc('qrp_threads', threadId));
+            }
+        }
+
+        async function cloudSaveAttendance(dateStr, recordsObj) {
+            db.attendance[dateStr] = recordsObj;
+            if (cloudReady && firebaseUser) {
+                await setDoc(pubDoc('qrp_attendance', dateStr), {
+                    date: dateStr,
+                    records: recordsObj,
+                    updatedAt: Date.now()
+                });
+            }
+        }
+
+        // ============================================================
+        // Session & Role Lookups
+        // ============================================================
+        function getActiveUser() {
+            if (!currentSessionUsername) return null;
+            const user = db.users.find(u => u.username.toLowerCase() === currentSessionUsername.toLowerCase());
+            if (!user || user.banned) {
+                currentSessionUsername = null;
+                return null;
+            }
+            return user;
+        }
+
+        function setActiveUser(user) {
+            currentSessionUsername = user ? user.username : null;
+            renderChrome();
+            renderPage();
+        }
+
+        function getRoleObj(roleName) {
+            return db.roles.find(r => r.name === roleName) || db.roles[db.roles.length - 1];
+        }
+
+        function getActiveRole() {
+            const u = getActiveUser();
+            return u ? getRoleObj(u.role) : null;
+        }
+
+        function getTagObj(tagName) {
+            return db.tags.find(t => t.name === tagName) || db.tags[0] || { name: tagName, bg: '#eab308', text: '#111111' };
+        }
+
+        function renderRoleBadge(roleObj) {
+            if (!roleObj) return '';
+            const crown = roleObj.is_owner ? '👑 ' : '';
+            const cls = roleObj.is_owner ? 'role-pill owner-pill' : 'role-pill';
+            return `<span class="${cls}" style="background:${roleObj.color}">${crown}${esc(roleObj.name)}</span>`;
+        }
+
+        function esc(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatDate(ts) {
+            const d = new Date(ts);
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
+                ' at ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        }
+
+        function getTodayStr() {
+            const now = new Date();
+            const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+            return local.toISOString().split('T')[0];
+        }
+
+        function toast(msg, isErr = false) {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast-item' + (isErr ? ' error' : '');
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 220);
+            }, 2600);
+        }
+
+        function findNode(nodeId) {
+            for (const cat of db.categories) {
+                const n = cat.nodes.find(item => item.id === nodeId);
+                if (n) return { node: n, category: cat };
+            }
+            return null;
+        }
+
+        function allNodesList() {
+            const out = [];
+            db.categories.forEach(c => {
+                c.nodes.forEach(n => out.push({ ...n, catId: c.id, catTitle: c.title }));
+            });
+            return out;
+        }
+
+        // ============================================================
+        // Header, Subnav & Sticky Bottom Bar
+        // ============================================================
+        function renderChrome() {
+            const user = getActiveUser();
+            const role = getActiveRole();
+
+            const headerAuth = document.getElementById('header-auth-controls');
+            const extraTabs = document.getElementById('subnav-extra-tabs');
+            const stickyInfo = document.getElementById('sticky-user-info');
+            const stickyActions = document.getElementById('sticky-user-actions');
+
+            ['home', 'apps', 'comps', 'new'].forEach(k => {
+                const el = document.getElementById('tab-' + k);
+                if (el) el.className = 'subnav-tab';
+            });
+            if (currentRoute.view === 'home') {
+                document.getElementById('tab-home')?.classList.add('active');
+            } else if (currentRoute.view === 'node' && currentRoute.id && currentRoute.id.startsWith('app-')) {
+                document.getElementById('tab-apps')?.classList.add('active');
+            } else if (currentRoute.view === 'node' && currentRoute.id && currentRoute.id.startsWith('comp-')) {
+                document.getElementById('tab-comps')?.classList.add('active');
+            } else if (currentRoute.view === 'whats-new') {
+                document.getElementById('tab-new')?.classList.add('active');
+            }
+
+            let staffTabs = '';
+            if (role && role.can_attendance) {
+                staffTabs += `<button onclick="openAttendanceModal()" class="subnav-tab att-tab">📋 Mark Attendance</button>`;
+            }
+            if (role && role.is_owner) {
+                const activeRep = currentRoute.view === 'attendance-report' ? ' active' : '';
+                staffTabs += `<button onclick="navigate('attendance-report')" class="subnav-tab owner-tab${activeRep}">👑 Attendance % Report</button>`;
+            }
+            extraTabs.innerHTML = staffTabs;
+
+            if (!user || !role) {
+                headerAuth.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="btn btn-white">Log in</button>
+                    <button onclick="openAuthModal('register')" class="btn btn-red">Register</button>
+                `;
+                stickyInfo.innerHTML = `<span style="color:#64748b;">Guest &bull; <strong style="color:#0f172a;">Server | EN #1</strong></span>`;
+                stickyActions.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="btn btn-white">Log in</button>
+                    <button onclick="openAuthModal('register')" class="btn btn-red">Register</button>
+                `;
+                return;
+            }
+
+            headerAuth.innerHTML = `
+                <strong style="font-size:12px; color:#0f172a;">${esc(user.username)}</strong>
+                ${renderRoleBadge(role)}
+                ${role.is_admin ? `<button onclick="openAdminACP('users')" class="btn btn-soft-red btn-sm">ACP</button>` : ''}
+                <button onclick="setActiveUser(null); toast('Logged out')" class="btn btn-white btn-sm">Log out</button>
+            `;
+
+            stickyInfo.innerHTML = `
+                <strong style="color:#0f172a; font-size:13px;">${esc(user.username)}</strong>
+                ${renderRoleBadge(role)}
+            `;
+
+            let btns = '';
+            if (role.can_post) {
+                const targetNode = (currentRoute.view === 'node' && currentRoute.id) ? currentRoute.id : 'app-admins';
+                btns += `<button onclick="openPostModal('${targetNode}')" class="btn btn-red">+ Post Thread / Application</button>`;
+            }
+            if (role.can_tag || role.can_lock) {
+                btns += `<button onclick="openStaffModModal()" class="btn btn-white">🏷️ Tag / Reply</button>`;
+            }
+            if (role.can_attendance) {
+                btns += `<button onclick="openAttendanceModal()" class="btn btn-emerald">📋 Mark Attendance</button>`;
+            }
+            if (role.is_owner) {
+                btns += `<button onclick="navigate('attendance-report')" class="btn btn-amber">👑 Attendance % Report</button>`;
+            }
+            if (role.is_admin) {
+                btns += `<button onclick="openAdminACP('users')" class="btn btn-soft-red">Admin ACP</button>`;
+            }
+            btns += `<button onclick="setActiveUser(null); toast('Logged out')" class="btn btn-white">Logout</button>`;
+            stickyActions.innerHTML = btns;
+        }
+
+        // ============================================================
+        // Page Views Router
+        // ============================================================
+        function navigate(view, id = null) {
+            currentRoute = { view, id };
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderChrome();
+            renderPage();
+        }
+
+        function renderNodeRow(node) {
+            const threads = db.threads.filter(t => t.nodeId === node.id);
+            const msgCount = threads.reduce((sum, t) => sum + 1 + (t.replies ? t.replies.length : 0), 0);
+            const latest = threads[0] || null;
+
+            let latestHtml = `<span style="font-size:12px; color:#94a3b8; font-style:italic;">No threads yet</span>`;
+            if (latest) {
+                const tagObj = getTagObj(latest.tag);
+                latestHtml = `
+                    <div>
+                        <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                            <span class="tag-badge" style="background:${tagObj.bg};color:${tagObj.text};margin-right:4px;">${esc(tagObj.name)}</span>
+                            <button onclick="navigate('thread', '${latest.id}')" class="breadcrumb-link" style="color:#0f172a; font-weight:700;">${esc(latest.title)}</button>
+                        </div>
+                        <div style="font-size:11px; color:#64748b; margin-top:3px;">
+                            by <strong style="color:#334155;">${esc(latest.author)}</strong> &bull; ${formatDate(latest.createdAt)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="node-row">
+                    <div class="node-left">
+                        <div class="node-icon ${threads.length > 0 ? 'has-posts' : ''}">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
+                            </svg>
+                        </div>
+                        <div class="node-info">
+                            <button onclick="navigate('node', '${node.id}')" class="node-title-btn">${esc(node.title)}</button>
+                            <p class="node-desc">${esc(node.desc)}</p>
+                            <div class="node-stats">
+                                <span>Threads: <strong>${threads.length}</strong></span>
+                                <span>Messages: <strong>${msgCount}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="node-latest">
+                        ${latestHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderThreadRow(t, showSection = false) {
+            const tagObj = getTagObj(t.tag);
+            const authorUser = db.users.find(u => u.username.toLowerCase() === t.author.toLowerCase());
+            const authorRole = getRoleObj(authorUser ? authorUser.role : t.authorRole);
+            const replyCount = t.replies ? t.replies.length : 0;
+            const found = findNode(t.nodeId);
+            const sectionName = found ? found.node.title : 'Server | EN #1';
+
+            return `
+                <div class="thread-row">
+                    <div style="display:flex; align-items:flex-start; gap:11px; flex:1; min-width:0;">
+                        <div class="avatar-circle" style="background:${authorRole.color};">
+                            ${esc(t.author.slice(0, 2).toUpperCase())}
+                        </div>
+                        <div style="flex:1; min-width:0;">
+                            <div>
+                                <span class="tag-badge" style="background:${tagObj.bg};color:${tagObj.text};margin-right:6px;">${esc(tagObj.name)}</span>
+                                <button onclick="navigate('thread', '${t.id}')" class="node-title-btn" style="font-size:14px;">${esc(t.title)}</button>
+                            </div>
+                            <div style="margin-top:4px; font-size:12px; color:#64748b; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                                <strong style="color:${authorRole.color};">${esc(t.author)}</strong>
+                                <span>&bull;</span>
+                                <span>${formatDate(t.createdAt)}</span>
+                                ${showSection ? `<span>&bull;</span><button onclick="navigate('node', '${t.nodeId}')" class="breadcrumb-link">${esc(sectionName)}</button>` : ''}
+                            </div>
+                            <div style="margin-top:3px; font-size:11px; color:#64748b;">
+                                Replies: <strong style="color:#0f172a;">${replyCount}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                        ${t.locked ? '<span title="Locked">🔒</span>' : ''}
+                        ${t.pinned ? '<span title="Pinned">📌</span>' : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPage() {
+            const main = document.getElementById('main-content');
+            const user = getActiveUser();
+            const role = getActiveRole();
+
+            // 1. HOME VIEW
+            if (currentRoute.view === 'home') {
+                const isAdmin = role && role.is_admin;
+                const catsHtml = db.categories.map(cat => `
+                    <section class="forum-card">
+                        <div class="forum-card-header">
+                            <div class="forum-card-title">
+                                <span>${esc(cat.title)}</span>
+                                ${cat.badge ? `<span class="cat-badge">${esc(cat.badge)}</span>` : ''}
+                            </div>
+                            ${isAdmin ? `<button onclick="openAdminACP('categories')" class="btn btn-white btn-sm">+ Add Forum</button>` : ''}
+                        </div>
+                        <div>
+                            ${cat.nodes.length === 0
+                                ? `<div style="padding:16px; font-size:12px; color:#64748b;">No sub-forums in this category yet.</div>`
+                                : cat.nodes.map(n => renderNodeRow(n)).join('')}
+                        </div>
+                    </section>
+                `).join('');
+
+                main.innerHTML = `
+                    <div class="page-header-row">
+                        <div>
+                            <h1 class="page-title">Quantum RP | Forum</h1>
+                            <p class="page-subtitle">English Server #1 &mdash; Applications, Administration &amp; Community</p>
+                        </div>
+                        <div class="action-group">
+                            ${role && role.is_owner ? `<button onclick="navigate('attendance-report')" class="btn btn-amber">👑 Attendance % Report</button>` : ''}
+                            ${role && role.can_attendance ? `<button onclick="openAttendanceModal()" class="btn btn-emerald">📋 Mark Attendance</button>` : ''}
+                            ${isAdmin ? `<button onclick="openAdminACP('categories')" class="btn btn-white">+ Add Category</button>` : ''}
+                            ${user && role && role.can_post
+                                ? `<button onclick="openPostModal('app-admins')" class="btn btn-red">+ Post Thread / Application</button>`
+                                : `<button onclick="openAuthModal('login')" class="btn btn-red">Log in to post</button>`}
+                        </div>
+                    </div>
+                    ${catsHtml}
+                `;
+                return;
+            }
+
+            // 2. SUB-FORUM / NODE VIEW
+            if (currentRoute.view === 'node') {
+                const found = findNode(currentRoute.id);
+                if (!found) {
+                    navigate('home');
+                    return;
+                }
+                const { node, category } = found;
+                const threads = db.threads
+                    .filter(t => t.nodeId === node.id)
+                    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
+
+                const canPostHere = user && role && role.can_post && (!node.staffOnly || role.is_admin || role.can_tag);
+                let postBtn = '';
+                if (!user) {
+                    postBtn = `<button onclick="openAuthModal('login')" class="btn btn-white">Log in or register to post</button>`;
+                } else if (canPostHere) {
+                    postBtn = `<button onclick="openPostModal('${node.id}')" class="btn btn-red">+ Post Thread / Application</button>`;
+                } else {
+                    postBtn = `<span style="padding:6px 10px; font-size:12px; background:#e2e8f0; color:#475569; border-radius:5px; font-weight:600;">Staff-only posting</span>`;
+                }
+
+                main.innerHTML = `
+                    <div class="breadcrumb">
+                        <button onclick="navigate('home')" class="breadcrumb-link">Forums</button>
+                        <span>&rsaquo;</span>
+                        <span>${esc(category.title)}</span>
+                        <span>&rsaquo;</span>
+                        <strong style="color:#0f172a;">${esc(node.title)}</strong>
+                    </div>
+
+                    <div class="page-header-row">
+                        <div>
+                            <h1 class="page-title">${esc(node.title)}</h1>
+                            <p class="page-subtitle">${esc(node.desc)}</p>
+                        </div>
+                        <div>${postBtn}</div>
+                    </div>
+
+                    <section class="forum-card">
+                        <div class="forum-card-header">
+                            <div class="forum-card-title">Threads &amp; Applications</div>
+                            <span style="font-size:12px; color:#64748b;">${threads.length} total</span>
+                        </div>
+                        ${threads.length === 0 ? `
+                            <div style="padding:32px 16px; text-align:center;">
+                                <div style="font-size:14px; font-weight:700; color:#334155;">No applications or threads posted here yet.</div>
+                                <div style="font-size:12px; color:#64748b; margin-top:4px;">Click "+ Post Thread / Application" above to create one.</div>
+                            </div>
+                        ` : `
+                            <div>${threads.map(t => renderThreadRow(t)).join('')}</div>
+                        `}
+                    </section>
+                `;
+                return;
+            }
+
+            // 3. WHAT'S NEW VIEW
+            if (currentRoute.view === 'whats-new') {
+                const sorted = [...db.threads].sort((a, b) => b.createdAt - a.createdAt);
+                main.innerHTML = `
+                    <div class="breadcrumb">
+                        <button onclick="navigate('home')" class="breadcrumb-link">Forums</button>
+                        <span>&rsaquo;</span>
+                        <strong style="color:#0f172a;">What's new</strong>
+                    </div>
+                    <h1 class="page-title">What's new &mdash; Server | EN #1</h1>
+                    <section class="forum-card">
+                        <div class="forum-card-header">
+                            <div class="forum-card-title">Latest Threads &amp; Applications</div>
+                        </div>
+                        ${sorted.length === 0
+                            ? `<div style="padding:28px; text-align:center; font-size:13px; color:#64748b;">No threads posted yet.</div>`
+                            : `<div>${sorted.map(t => renderThreadRow(t, true)).join('')}</div>`}
+                    </section>
+                `;
+                return;
+            }
+
+            // 4. PROJECT MANAGER ATTENDANCE PERCENTAGE REPORT (OWNER EXCLUSIVE)
+            if (currentRoute.view === 'attendance-report') {
+                if (!role || !role.is_owner) {
+                    toast('Access denied: Project Manager (Owner) only.', true);
+                    navigate('home');
+                    return;
+                }
+
+                const dates = Object.keys(db.attendance || {}).sort((a, b) => b.localeCompare(a));
+                const trackedNames = new Set();
+                db.users.forEach(u => {
+                    if (u.role !== 'Player') trackedNames.add(u.username);
+                });
+                dates.forEach(dt => {
+                    Object.keys(db.attendance[dt] || {}).forEach(name => trackedNames.add(name));
+                });
+
+                const stats = Array.from(trackedNames).map(uname => {
+                    const uObj = db.users.find(u => u.username.toLowerCase() === uname.toLowerCase());
+                    const rObj = getRoleObj(uObj ? uObj.role : 'Player');
+                    let present = 0;
+                    let absent = 0;
+                    dates.forEach(dt => {
+                        const st = db.attendance[dt]?.[uname];
+                        if (st === 'Present') present++;
+                        else if (st === 'Absent') absent++;
+                    });
+                    const total = present + absent;
+                    const pct = total > 0 ? Math.round((present / total) * 100) : 0;
+                    return { username: uname, roleObj: rObj, present, absent, total, pct };
+                }).sort((a, b) => (b.roleObj.rank || 0) - (a.roleObj.rank || 0) || b.pct - a.pct);
+
+                const staffRows = stats.map(s => {
+                    const fillColor = s.total === 0 ? '#94a3b8' : (s.pct >= 80 ? '#16a34a' : (s.pct >= 50 ? '#d97706' : '#dc2626'));
+                    return `
+                        <div class="node-row">
+                            <div class="node-left" style="align-items:center;">
+                                <div class="avatar-circle" style="background:${s.roleObj.color};">${esc(s.username.slice(0, 2).toUpperCase())}</div>
+                                <div class="node-info">
+                                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                        <strong style="font-size:14px; color:#0f172a;">${esc(s.username)}</strong>
+                                        ${renderRoleBadge(s.roleObj)}
+                                    </div>
+                                    <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                                        Present: <strong style="color:#16a34a;">${s.present}</strong> &bull;
+                                        Absent: <strong style="color:#dc2626;">${s.absent}</strong> &bull;
+                                        Total Recorded Days: <strong style="color:#0f172a;">${s.total}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="width:100%; max-width:250px;">
+                                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:5px;">
+                                    <span style="color:#475569;">Attendance %</span>
+                                    <span style="color:${fillColor};">${s.total === 0 ? 'N/A' : s.pct + '%'}</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width:${s.pct}%; background:${fillColor};"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const historyRows = dates.map(dt => {
+                    const dayRecord = db.attendance[dt] || {};
+                    const chips = Object.entries(dayRecord).map(([name, st]) => {
+                        const isP = st === 'Present';
+                        return `<span class="tag-badge" style="background:${isP ? '#dcfce7' : '#fee2e2'}; color:${isP ? '#166534' : '#991b1b'}; border:1px solid ${isP ? '#86efac' : '#fecaca'}; margin:2px;">${esc(name)}: ${st}</span>`;
+                    }).join('');
+                    return `
+                        <details class="node-row" style="display:block;">
+                            <summary style="cursor:pointer; font-size:13px; font-weight:700; color:#0f172a; display:flex; justify-content:space-between; align-items:center;">
+                                <span>📅 ${esc(dt)} (${Object.keys(dayRecord).length} staff recorded)</span>
+                                <span style="color:#dc2626; font-size:11px;">View / Edit &darr;</span>
+                            </summary>
+                            <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                                <div>${chips || '<span style="font-size:12px; color:#64748b;">No entries</span>'}</div>
+                                <button onclick="openAttendanceModal('${esc(dt)}')" class="btn btn-soft-red btn-sm">Edit Date</button>
+                            </div>
+                        </details>
+                    `;
+                }).join('');
+
+                main.innerHTML = `
+                    <div class="breadcrumb">
+                        <button onclick="navigate('home')" class="breadcrumb-link">Forums</button>
+                        <span>&rsaquo;</span>
+                        <strong style="color:#b45309;">Project Manager Attendance % Report</strong>
+                    </div>
+
+                    <div class="page-header-row">
+                        <div>
+                            <h1 class="page-title">👑 Staff Attendance Percentage Report</h1>
+                            <p class="page-subtitle">Owner-exclusive live staff attendance analytics for Quantum RP | Server | EN #1</p>
+                        </div>
+                        <button onclick="openAttendanceModal()" class="btn btn-emerald">📋 Mark Attendance</button>
+                    </div>
+
+                    <section class="forum-card">
+                        <div class="forum-card-header">
+                            <div class="forum-card-title">Staff Attendance Breakdown</div>
+                            <span style="font-size:12px; color:#64748b;">${dates.length} day(s) logged</span>
+                        </div>
+                        ${stats.length === 0
+                            ? `<div style="padding:28px; text-align:center; font-size:13px; color:#64748b;">No staff members tracked yet.</div>`
+                            : `<div>${staffRows}</div>`}
+                    </section>
+
+                    <section class="forum-card">
+                        <div class="forum-card-header">
+                            <div class="forum-card-title">Daily Attendance History Log</div>
+                        </div>
+                        ${dates.length === 0
+                            ? `<div style="padding:22px; text-align:center; font-size:12px; color:#64748b;">No attendance records saved yet.</div>`
+                            : `<div>${historyRows}</div>`}
+                    </section>
+                `;
+                return;
+            }
+
+            // 5. THREAD / APPLICATION DETAIL VIEW
+            if (currentRoute.view === 'thread') {
+                const thread = db.threads.find(t => t.id === currentRoute.id);
+                if (!thread) {
+                    navigate('home');
+                    return;
+                }
+                const found = findNode(thread.nodeId);
+                const nodeObj = found ? found.node : { id: 'app-admins', title: 'Applications' };
+                const catObj = found ? found.category : db.categories[0];
+                const tagObj = getTagObj(thread.tag);
+
+                const authorUser = db.users.find(u => u.username.toLowerCase() === thread.author.toLowerCase());
+                const authorRole = getRoleObj(authorUser ? authorUser.role : thread.authorRole);
+                const canMod = role && (role.can_tag || role.can_lock || role.can_delete);
+                const canReply = user && role && role.can_reply && (!thread.locked || role.can_lock || role.is_admin);
+
+                const repliesHtml = (thread.replies || []).map((rep, idx) => {
+                    const repUser = db.users.find(u => u.username.toLowerCase() === rep.author.toLowerCase());
+                    const repRole = getRoleObj(repUser ? repUser.role : rep.role);
+                    return `
+                        <article class="post-card">
+                            <div class="post-header">
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <div class="avatar-circle" style="background:${repRole.color};">${esc(rep.author.slice(0, 2).toUpperCase())}</div>
+                                    <div>
+                                        <div style="font-weight:800; font-size:14px; color:${repRole.color};">${esc(rep.author)}</div>
+                                        <div style="margin-top:2px;">${renderRoleBadge(repRole)}</div>
+                                    </div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <div style="font-size:12px; font-weight:700; color:#64748b;">#${idx + 2}</div>
+                                    <div style="font-size:11px; color:#94a3b8;">${formatDate(rep.createdAt)}</div>
+                                </div>
+                            </div>
+                            <div class="post-body">${esc(rep.text)}</div>
+                        </article>
+                    `;
+                }).join('');
+
+                main.innerHTML = `
+                    <div class="breadcrumb">
+                        <button onclick="navigate('home')" class="breadcrumb-link">Forums</button>
+                        <span>&rsaquo;</span>
+                        <span>${esc(catObj.title)}</span>
+                        <span>&rsaquo;</span>
+                        <button onclick="navigate('node', '${nodeObj.id}')" class="breadcrumb-link">${esc(nodeObj.title)}</button>
+                    </div>
+
+                    <div class="page-header-row">
+                        <div>
+                            <h1 class="page-title" style="font-size:19px;">
+                                <span class="tag-badge" style="background:${tagObj.bg};color:${tagObj.text};font-size:12px;padding:3px 9px;margin-right:6px;">${esc(tagObj.name)}</span>
+                                ${thread.pinned ? '<span style="margin-right:4px;">📌</span>' : ''}
+                                ${esc(thread.title)}
+                            </h1>
+                            <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                                Posted by <strong style="color:${authorRole.color};">${esc(thread.author)}</strong> &bull; ${formatDate(thread.createdAt)}
+                            </div>
+                        </div>
+
+                        ${canMod ? `
+                            <div class="action-group">
+                                <button onclick="openStaffModModal('${thread.id}')" class="btn btn-white">🏷️ Tag / Reply</button>
+                                ${role.can_delete ? `<button onclick="deleteThread('${thread.id}')" class="btn btn-red">Delete</button>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    ${thread.locked ? `<div class="locked-banner">🔒 This thread is locked and closed for further replies.</div>` : ''}
+
+                    <article class="post-card">
+                        <div class="post-header">
+                            <div style="display:flex; align-items:center; gap:11px;">
+                                <div class="avatar-circle" style="width:42px; height:42px; background:${authorRole.color};">
+                                    ${esc(thread.author.slice(0, 2).toUpperCase())}
+                                </div>
+                                <div>
+                                    <div style="font-weight:800; font-size:15px; color:${authorRole.color};">${esc(thread.author)}</div>
+                                    <div style="margin-top:2px;">${renderRoleBadge(authorRole)}</div>
+                                </div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-size:12px; font-weight:700; color:#64748b;">#1</div>
+                                <div style="font-size:11px; color:#94a3b8;">${formatDate(thread.createdAt)}</div>
+                            </div>
+                        </div>
+                        <div class="post-body">${esc(thread.body)}</div>
+                    </article>
+
+                    <div style="display:flex; flex-direction:column; gap:12px;">${repliesHtml}</div>
+
+                    ${canReply ? `
+                        <div class="post-card" style="padding:14px;">
+                            <label class="form-label">Post a reply as ${esc(user.username)}</label>
+                            <textarea id="thread-reply-box" rows="3" placeholder="Write your reply..." class="form-control"></textarea>
+                            <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+                                <button onclick="postThreadReply('${thread.id}')" class="btn btn-red">Post Reply</button>
+                            </div>
+                        </div>
+                    ` : (!user ? `
+                        <div class="post-card" style="padding:14px; text-align:center; font-size:12px; color:#64748b;">
+                            <button onclick="openAuthModal('login')" class="breadcrumb-link">Log in</button> or
+                            <button onclick="openAuthModal('register')" class="breadcrumb-link">Register</button> to reply to this thread.
+                        </div>
+                    ` : '')}
+                `;
+            }
+        }
+
+        // ============================================================
+        // Modal Helpers & Auth (No Password Hints, Player-Only Reg)
+        // ============================================================
+        function openModal(html) {
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal-backdrop').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-backdrop').classList.remove('open');
+        }
+
+        function openAuthModal(mode = 'login') {
+            const isLogin = mode === 'login';
+            openModal(`
+                <div class="modal-header">
+                    <h3 class="modal-title">${isLogin ? 'Log in to Quantum RP' : 'Register Quantum RP Account'}</h3>
+                    <button onclick="closeModal()" class="modal-close">&times;</button>
+                </div>
+                <p style="font-size:12px; color:#64748b; margin-top:0; margin-bottom:12px;">
+                    ${isLogin
+                        ? 'Enter your Quantum RP forum username and password.'
+                        : 'New accounts are automatically assigned the <strong>Player</strong> role.'}
+                </p>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div>
+                        <label class="form-label">Username</label>
+                        <input id="auth-user" type="text" placeholder="Enter username" class="form-control">
+                    </div>
+                    <div>
+                        <label class="form-label">Password</label>
+                        <input id="auth-pass" type="password" placeholder="Enter password" class="form-control">
+                    </div>
+                </div>
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <button onclick="openAuthModal('${isLogin ? 'register' : 'login'}')" class="breadcrumb-link">
+                        ${isLogin ? 'Need an account? Register' : 'Already have an account? Log in'}
+                    </button>
+                    <div style="display:flex; gap:8px;">
+                        <button onclick="closeModal()" class="btn btn-white">Cancel</button>
+                        <button id="auth-submit-btn" onclick="submitAuth('${mode}')" class="btn btn-red">${isLogin ? 'Log in' : 'Register'}</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        async function submitAuth(mode) {
+            const username = document.getElementById('auth-user').value.trim();
+            const password = document.getElementById('auth-pass').value.trim();
+            if (!username || !password) {
+                toast('Please enter both username and password.', true);
+                return;
+            }
+
+            const btn = document.getElementById('auth-submit-btn');
+            if (btn) btn.disabled = true;
+
+            try {
+                if (mode === 'login') {
+                    const found = db.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+                    if (!found) {
+                        toast('Invalid username or password.', true);
+                        if (btn) btn.disabled = false;
+                        return;
+                    }
+                    if (found.banned) {
+                        toast('This account has been banned.', true);
+                        if (btn) btn.disabled = false;
+                        return;
+                    }
+                    setActiveUser(found);
+                    closeModal();
+                    toast(`Welcome back, ${found.username}!`);
+                } else {
+                    if (db.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                        toast('Username is already taken.', true);
+                        if (btn) btn.disabled = false;
+                        return;
+                    }
+                    const created = { username, password, role: 'Player', banned: false };
+                    await cloudSaveUser(created);
+                    setActiveUser(created);
+                    closeModal();
+                    toast('Account created as Player!');
+                }
+            } catch (e) {
+                console.error(e);
+                toast('Authentication error. Please try again.', true);
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // Post New Application / Thread Modal
+        // ============================================================
+        function openPostModal(defaultNodeId = 'app-admins') {
+            const user = getActiveUser();
+            const role = getActiveRole();
+            if (!user || !role || !role.can_post) {
+                openAuthModal('login');
+                return;
+            }
+
+            const allowedNodes = allNodesList().filter(n => !n.staffOnly || role.is_admin || role.can_tag);
+            const nodeOpts = allowedNodes.map(n =>
+                `<option value="${n.id}" ${n.id === defaultNodeId ? 'selected' : ''}>${esc(n.catTitle)} &rsaquo; ${esc(n.title)}</option>`
+            ).join('');
+
+            const tagOpts = db.tags.map(t =>
+                `<option value="${esc(t.name)}" ${t.name === 'Pending review' ? 'selected' : ''}>${esc(t.name)}</option>`
+            ).join('');
+
+            openModal(`
+                <div class="modal-header">
+                    <h3 class="modal-title">Post Application / Thread</h3>
+                    <button onclick="closeModal()" class="modal-close">&times;</button>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div>
+                        <label class="form-label">Forum Section</label>
+                        <select id="post-node-id" class="form-control">${nodeOpts}</select>
+                    </div>
+                    ${role.can_tag ? `
+                        <div>
+                            <label class="form-label">Prefix Tag</label>
+                            <select id="post-tag-name" class="form-control">${tagOpts}</select>
+                        </div>
+                    ` : ''}
+                    <div>
+                        <label class="form-label">Title</label>
+                        <input id="post-title-inp" type="text" placeholder="e.g. Admin Application | ${esc(user.username)}" class="form-control">
+                    </div>
+                    <div>
+                        <label class="form-label">Message</label>
+                        <textarea id="post-body-inp" rows="6" placeholder="Write your application or thread message..." class="form-control"></textarea>
+                    </div>
+                </div>
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; gap:8px;">
+                    <button onclick="closeModal()" class="btn btn-white">Cancel</button>
+                    <button id="post-submit-btn" onclick="submitNewThread()" class="btn btn-red">Post Thread</button>
+                </div>
+            `);
+        }
+
+        async function submitNewThread() {
+            const user = getActiveUser();
+            if (!user) return;
+            const nodeId = document.getElementById('post-node-id').value;
+            const title = document.getElementById('post-title-inp').value.trim();
+            const body = document.getElementById('post-body-inp').value.trim();
+            const tagEl = document.getElementById('post-tag-name');
+            const tag = tagEl ? tagEl.value : 'Pending review';
+
+            if (!title || !body) {
+                toast('Please enter both a Title and Message.', true);
+                return;
+            }
+
+            const btn = document.getElementById('post-submit-btn');
+            if (btn) btn.disabled = true;
+
+            const newThread = {
+                id: 'th_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                nodeId,
+                title,
+                body,
+                tag,
+                author: user.username,
+                authorRole: user.role,
+                createdAt: Date.now(),
+                replies: [],
+                locked: false,
+                pinned: false
+            };
+
+            await cloudSaveThread(newThread);
+            closeModal();
+            toast('Application posted live!');
+            navigate('thread', newThread.id);
+        }
+
+        async function postThreadReply(threadId) {
+            const user = getActiveUser();
+            if (!user) return;
+            const text = document.getElementById('thread-reply-box').value.trim();
+            if (!text) return;
+            const thread = db.threads.find(t => t.id === threadId);
+            if (!thread) return;
+
+            thread.replies.push({
+                author: user.username,
+                role: user.role,
+                text,
+                createdAt: Date.now()
+            });
+            await cloudSaveThread(thread);
+            toast('Reply posted!');
+            renderPage();
+        }
+
+        async function deleteThread(threadId) {
+            await cloudDeleteThread(threadId);
+            toast('Thread deleted.');
+            navigate('home');
+        }
+
+        // ============================================================
+        // Staff Moderation Modal (Change Tag, Reply, Lock, Pin)
+        // ============================================================
+        function openStaffModModal(targetThreadId = null) {
+            const user = getActiveUser();
+            const role = getActiveRole();
+            if (!user || !role || (!role.can_tag && !role.can_lock)) {
+                toast('Staff moderation permission required.', true);
+                return;
+            }
+
+            const activeId = targetThreadId || (currentRoute.view === 'thread' ? currentRoute.id : (db.threads[0]?.id || ''));
+            const threadOpts = db.threads.map(t =>
+                `<option value="${t.id}" ${t.id === activeId ? 'selected' : ''}>[${esc(t.tag)}] ${esc(t.title)}</option>`
+            ).join('');
+
+            const selThread = db.threads.find(t => t.id === activeId);
+            const tagOpts = db.tags.map(t =>
+                `<option value="${esc(t.name)}" ${selThread && selThread.tag === t.name ? 'selected' : ''}>${esc(t.name)}</option>`
+            ).join('');
+
+            openModal(`
+                <div class="modal-header">
+                    <h3 class="modal-title">Staff Moderation (${esc(role.name)})</h3>
+                    <button onclick="closeModal()" class="modal-close">&times;</button>
+                </div>
+                ${db.threads.length === 0 ? `
+                    <p style="font-size:13px; color:#64748b; padding:12px 0;">No threads available to moderate yet.</p>
+                    <div style="text-align:right;"><button onclick="closeModal()" class="btn btn-white">Close</button></div>
+                ` : `
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        <div>
+                            <label class="form-label">Select Thread / Application</label>
+                            <select id="mod-sel-thread" class="form-control">${threadOpts}</select>
+                        </div>
+                        ${role.can_tag ? `
+                            <div>
+                                <label class="form-label">Set Prefix Tag</label>
+                                <select id="mod-sel-tag" class="form-control">${tagOpts}</select>
+                            </div>
+                        ` : ''}
+                        <div>
+                            <label class="form-label">Staff Reply (Optional)</label>
+                            <textarea id="mod-reply-inp" rows="3" placeholder="e.g. On consideration / Reviewed..." class="form-control"></textarea>
+                        </div>
+                        ${role.can_lock ? `
+                            <div style="display:flex; align-items:center; gap:16px; font-size:12px; font-weight:700; color:#334155;">
+                                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                                    <input type="checkbox" id="mod-chk-lock" ${selThread?.locked ? 'checked' : ''}> Lock thread
+                                </label>
+                                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                                    <input type="checkbox" id="mod-chk-pin" ${selThread?.pinned ? 'checked' : ''}> Pin thread
+                                </label>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div style="margin-top:16px; padding-top:12px; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; gap:8px;">
+                        <button onclick="closeModal()" class="btn btn-white">Cancel</button>
+                        <button onclick="saveStaffMod()" class="btn btn-red">Save Changes</button>
+                    </div>
+                `}
+            `);
+        }
+
+        async function saveStaffMod() {
+            const user = getActiveUser();
+            const tid = document.getElementById('mod-sel-thread').value;
+            const thread = db.threads.find(t => t.id === tid);
+            if (!thread) return;
+
+            const tagEl = document.getElementById('mod-sel-tag');
+            if (tagEl) thread.tag = tagEl.value;
+
+            const reply = document.getElementById('mod-reply-inp').value.trim();
+            if (reply) {
+                thread.replies.push({
+                    author: user.username,
+                    role: user.role,
+                    text: reply,
+                    createdAt: Date.now()
+                });
+            }
+
+            const lockEl = document.getElementById('mod-chk-lock');
+            if (lockEl) thread.locked = lockEl.checked;
+
+            const pinEl = document.getElementById('mod-chk-pin');
+            if (pinEl) thread.pinned = pinEl.checked;
+
+            await cloudSaveThread(thread);
+            closeModal();
+            toast('Thread updated live!');
+            navigate('thread', thread.id);
+        }
+
+        // ============================================================
+        // Admin Attendance Marking Modal
+        // ============================================================
+        function openAttendanceModal(dateParam = null) {
+            const role = getActiveRole();
+            if (!role || !role.can_attendance) {
+                toast('Attendance permission required.', true);
+                return;
+            }
+
+            const dateStr = dateParam || getTodayStr();
+            const daySheet = db.attendance[dateStr] || {};
+            const staffList = db.users.filter(u => u.role !== 'Player' || Object.prototype.hasOwnProperty.call(daySheet, u.username));
+
+            const rowsHtml = staffList.map(u => {
+                const rObj = getRoleObj(u.role);
+                const status = daySheet[u.username] || 'Present';
+                return `
+                    <div class="acp-list-item" data-att-row="${esc(u.username)}">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <strong style="color:#0f172a;">${esc(u.username)}</strong>
+                            ${renderRoleBadge(rObj)}
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <label style="display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:4px; border:1px solid #cbd5e1; cursor:pointer; font-weight:700; ${status === 'Present' ? 'background:#dcfce7; border-color:#16a34a; color:#166534;' : 'background:#f8fafc; color:#64748b;'}">
+                                <input type="radio" name="att_r_${esc(u.username)}" value="Present" ${status === 'Present' ? 'checked' : ''} onchange="refreshAttRadioStyle(this)"> Present
+                            </label>
+                            <label style="display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:4px; border:1px solid #cbd5e1; cursor:pointer; font-weight:700; ${status === 'Absent' ? 'background:#fee2e2; border-color:#dc2626; color:#991b1b;' : 'background:#f8fafc; color:#64748b;'}">
+                                <input type="radio" name="att_r_${esc(u.username)}" value="Absent" ${status === 'Absent' ? 'checked' : ''} onchange="refreshAttRadioStyle(this)"> Absent
+                            </label>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            openModal(`
+                <div class="modal-header">
+                    <h3 class="modal-title">📋 Mark Staff Attendance</h3>
+                    <button onclick="closeModal()" class="modal-close">&times;</button>
+                </div>
+
+                <div class="acp-box-section" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <span style="font-size:12px; font-weight:700; color:#334155;">Attendance Date:</span>
+                    <input id="att-date-inp" type="date" value="${esc(dateStr)}" onchange="openAttendanceModal(this.value)" class="form-control" style="width:auto; font-weight:700;">
+                </div>
+
+                <div style="display:flex; gap:6px; margin-bottom:10px;">
+                    <input id="att-extra-user" type="text" placeholder="Add staff username to sheet..." class="form-control">
+                    <button onclick="addExtraUserToAttendance()" class="btn btn-white">+ Add</button>
+                </div>
+
+                <div id="att-rows-container" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto; margin-bottom:12px;">
+                    ${rowsHtml || '<div style="text-align:center; font-size:12px; color:#64748b; padding:16px;">No staff members listed yet.</div>'}
+                </div>
+
+                <div style="padding-top:12px; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    ${role.is_owner ? `<button onclick="closeModal(); navigate('attendance-report')" class="breadcrumb-link" style="color:#b45309;">👑 View Attendance % Report &rarr;</button>` : '<span></span>'}
+                    <div style="display:flex; gap:8px;">
+                        <button onclick="closeModal()" class="btn btn-white">Cancel</button>
+                        <button onclick="saveAttendanceSheet()" class="btn btn-emerald">Save Attendance</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function refreshAttRadioStyle(radio) {
+            const row = radio.closest('[data-att-row]');
+            if (!row) return;
+            row.querySelectorAll('label').forEach(lbl => {
+                const inp = lbl.querySelector('input');
+                if (inp.checked && inp.value === 'Present') {
+                    lbl.style.background = '#dcfce7';
+                    lbl.style.borderColor = '#16a34a';
+                    lbl.style.color = '#166534';
+                } else if (inp.checked && inp.value === 'Absent') {
+                    lbl.style.background = '#fee2e2';
+                    lbl.style.borderColor = '#dc2626';
+                    lbl.style.color = '#991b1b';
+                } else {
+                    lbl.style.background = '#f8fafc';
+                    lbl.style.borderColor = '#cbd5e1';
+                    lbl.style.color = '#64748b';
+                }
+            });
+        }
+
+        async function addExtraUserToAttendance() {
+            const name = document.getElementById('att-extra-user').value.trim();
+            const dateStr = document.getElementById('att-date-inp').value || getTodayStr();
+            if (!name) return toast('Enter a username first.', true);
+            const currentSheet = { ...(db.attendance[dateStr] || {}) };
+            currentSheet[name] = 'Present';
+            await cloudSaveAttendance(dateStr, currentSheet);
+            openAttendanceModal(dateStr);
+        }
+
+        async function saveAttendanceSheet() {
+            const dateStr = document.getElementById('att-date-inp').value || getTodayStr();
+            const rows = document.querySelectorAll('#att-rows-container [data-att-row]');
+            const sheet = { ...(db.attendance[dateStr] || {}) };
+
+            rows.forEach(row => {
+                const uname = row.getAttribute('data-att-row');
+                const checked = row.querySelector('input[type="radio"]:checked');
+                if (uname && checked) {
+                    sheet[uname] = checked.value;
+                }
+            });
+
+            await cloudSaveAttendance(dateStr, sheet);
+            closeModal();
+            toast(`Attendance synced for ${dateStr}!`);
+            if (currentRoute.view === 'attendance-report') renderPage();
+        }
+
+        // ============================================================
+        // Admin Control Panel (ACP)
+        // ============================================================
+        function openAdminACP(tab = 'users') {
+            const role = getActiveRole();
+            if (!role || !role.is_admin) {
+                toast('Admin ACP access denied.', true);
+                return;
+            }
+
+            const tabsHtml = `
+                <div class="acp-tabs">
+                    <button onclick="openAdminACP('users')" class="btn btn-sm ${tab === 'users' ? 'btn-red' : 'btn-white'}">Users, Roles &amp; Bans</button>
+                    <button onclick="openAdminACP('categories')" class="btn btn-sm ${tab === 'categories' ? 'btn-red' : 'btn-white'}">Categories &amp; Forums</button>
+                    <button onclick="openAdminACP('roles')" class="btn btn-sm ${tab === 'roles' ? 'btn-red' : 'btn-white'}">Roles &amp; Perms</button>
+                    <button onclick="openAdminACP('tags')" class="btn btn-sm ${tab === 'tags' ? 'btn-red' : 'btn-white'}">Tags</button>
+                    <button onclick="openAdminACP('threads')" class="btn btn-sm ${tab === 'threads' ? 'btn-red' : 'btn-white'}">Threads</button>
+                </div>
+            `;
+
+            // TAB 1: USERS, ROLES & BANS (Includes One-Click Remove Role)
+            if (tab === 'users') {
+                const roleOpts = (curr) => db.roles.map(r =>
+                    `<option value="${esc(r.name)}" ${r.name === curr ? 'selected' : ''}>${esc(r.name)}</option>`
+                ).join('');
+
+                const userRows = db.users.map(u => {
+                    const isRoot = u.username.toLowerCase() === 'admin';
+                    const hasStaffRole = u.role !== 'Player';
+                    return `
+                        <div class="acp-list-item">
+                            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <strong style="color:#0f172a;">${esc(u.username)}</strong>
+                                ${renderRoleBadge(getRoleObj(u.role))}
+                                ${u.banned ? '<span class="tag-badge" style="background:#dc2626;color:#ffffff;">BANNED</span>' : ''}
+                            </div>
+                            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                                <select onchange="acpChangeRole('${esc(u.username)}', this.value)" class="form-control" style="width:auto; padding:4px 7px; font-size:11px;">
+                                    ${roleOpts(u.role)}
+                                </select>
+                                ${!isRoot && hasStaffRole ? `
+                                    <button onclick="acpRemoveRole('${esc(u.username)}')" class="btn btn-amber btn-sm">Remove Role</button>
+                                ` : ''}
+                                ${!isRoot ? `
+                                    <button onclick="acpToggleBan('${esc(u.username)}')" class="btn btn-sm ${u.banned ? 'btn-emerald' : 'btn-red'}">${u.banned ? 'Unban' : 'Ban'}</button>
+                                    <button onclick="acpDeleteUser('${esc(u.username)}')" class="btn btn-slate btn-sm">Del</button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                openModal(`
+                    <div class="modal-header">
+                        <h3 class="modal-title">Quantum RP &mdash; Admin Control Panel</h3>
+                        <button onclick="closeModal()" class="modal-close">&times;</button>
+                    </div>
+                    ${tabsHtml}
+
+                    <div class="acp-box-section">
+                        <div style="font-size:12px; font-weight:800; color:#0f172a; margin-bottom:6px;">Assign Role by Username</div>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <input id="acp-assign-user" type="text" placeholder="Enter username..." class="form-control" style="flex:1; min-width:130px;">
+                            <select id="acp-assign-role" class="form-control" style="width:auto;">${roleOpts('Administrator')}</select>
+                            <button onclick="acpUpsertUser()" class="btn btn-red">Assign</button>
+                        </div>
+                    </div>
+
+                    <div class="acp-box-section red-tint">
+                        <div style="font-size:12px; font-weight:800; color:#991b1b; margin-bottom:6px;">Ban User by Username</div>
+                        <div style="display:flex; gap:6px;">
+                            <input id="acp-ban-user" type="text" placeholder="Enter username to ban..." class="form-control" style="flex:1;">
+                            <button onclick="acpBanByName()" class="btn btn-red">Ban</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:6px; max-height:210px; overflow-y:auto;">${userRows}</div>
+                `);
+                return;
+            }
+
+            // TAB 2: CATEGORIES & FORUMS
+            if (tab === 'categories') {
+                const catOpts = db.categories.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('');
+                const treeHtml = db.categories.map(cat => `
+                    <div class="acp-box-section" style="margin-bottom:8px;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                            <strong style="font-size:13px; color:#991b1b;">📁 ${esc(cat.title)}</strong>
+                            <div style="display:flex; gap:4px;">
+                                <button onclick="acpFillCatEdit('${cat.id}')" class="btn btn-white btn-sm">Edit</button>
+                                ${db.categories.length > 1 ? `<button onclick="acpDeleteCat('${cat.id}')" class="btn btn-red btn-sm">Del</button>` : ''}
+                            </div>
+                        </div>
+                        <div style="padding-left:10px; border-left:2px solid #fecaca; display:flex; flex-direction:column; gap:4px;">
+                            ${cat.nodes.map(n => `
+                                <div class="acp-list-item" style="padding:5px 8px;">
+                                    <span style="font-weight:600; color:#334155;">${esc(n.title)}</span>
+                                    <div style="display:flex; gap:4px;">
+                                        <button onclick="acpFillNodeEdit('${cat.id}', '${n.id}')" class="btn btn-white btn-sm">Edit</button>
+                                        <button onclick="acpDeleteNode('${cat.id}', '${n.id}')" class="btn btn-red btn-sm">Del</button>
+                                    </div>
+                                </div>
+                            `).join('') || '<span style="font-size:11px; color:#94a3b8;">No sub-forums</span>'}
+                        </div>
+                    </div>
+                `).join('');
+
+                openModal(`
+                    <div class="modal-header">
+                        <h3 class="modal-title">Quantum RP &mdash; Admin Control Panel</h3>
+                        <button onclick="closeModal()" class="modal-close">&times;</button>
+                    </div>
+                    ${tabsHtml}
+
+                    <div class="acp-box-section red-tint">
+                        <div style="font-size:12px; font-weight:800; color:#991b1b; margin-bottom:6px;">Create / Edit Main Category</div>
+                        <input type="hidden" id="acp-cat-edit-id">
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <input id="acp-cat-title-inp" type="text" placeholder="Category name..." class="form-control" style="flex:1; min-width:130px;">
+                            <input id="acp-cat-badge-inp" type="text" placeholder="Badge (optional)" class="form-control" style="width:110px;">
+                            <button onclick="acpSaveCat()" class="btn btn-red">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="acp-box-section">
+                        <div style="font-size:12px; font-weight:800; color:#0f172a; margin-bottom:6px;">Create / Edit Sub-Forum</div>
+                        <input type="hidden" id="acp-node-edit-id">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+                            <select id="acp-node-cat-sel" class="form-control">${catOpts}</select>
+                            <input id="acp-node-title-inp" type="text" placeholder="Sub-forum title..." class="form-control">
+                        </div>
+                        <input id="acp-node-desc-inp" type="text" placeholder="Description..." class="form-control" style="margin-bottom:6px;">
+                        <div style="display:flex; align-items:center; justify-content:space-between;">
+                            <label style="font-size:12px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                                <input type="checkbox" id="acp-node-staff-chk"> Staff-only posting
+                            </label>
+                            <button onclick="acpSaveNode()" class="btn btn-red">Save Forum</button>
+                        </div>
+                    </div>
+
+                    <div style="max-height:190px; overflow-y:auto;">${treeHtml}</div>
+                `);
+                return;
+            }
+
+            // TAB 3: ROLES & PERMS
+            if (tab === 'roles') {
+                const roleList = db.roles.map((r, i) => `
+                    <div class="acp-list-item">
+                        <div>
+                            ${renderRoleBadge(r)}
+                            <span style="font-size:11px; color:#64748b; margin-left:6px;">
+                                ${r.can_post ? 'Post ' : ''}${r.can_tag ? '&bull; Tag ' : ''}${r.can_lock ? '&bull; Lock ' : ''}${r.can_attendance ? '&bull; Attendance ' : ''}${r.is_admin ? '&bull; ACP ' : ''}${r.is_owner ? '&bull; Owner' : ''}
+                            </span>
+                        </div>
+                        <div style="display:flex; gap:4px;">
+                            <button onclick="acpFillRoleEdit(${i})" class="btn btn-white btn-sm">Edit</button>
+                            ${!r.is_owner && r.name !== 'Player' ? `<button onclick="acpDeleteRole('${esc(r.name)}')" class="btn btn-red btn-sm">Del</button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                openModal(`
+                    <div class="modal-header">
+                        <h3 class="modal-title">Quantum RP &mdash; Admin Control Panel</h3>
+                        <button onclick="closeModal()" class="modal-close">&times;</button>
+                    </div>
+                    ${tabsHtml}
+                    <div style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto; margin-bottom:10px;">${roleList}</div>
+                    <div class="acp-box-section">
+                        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Create / Edit Role</div>
+                        <input type="hidden" id="acp-role-orig">
+                        <div style="display:flex; gap:6px; margin-bottom:8px;">
+                            <input id="acp-role-name" type="text" placeholder="Role name..." class="form-control" style="flex:1;">
+                            <input id="acp-role-color" type="color" value="#dc2626" style="width:48px; height:36px; border:1px solid #cbd5e1; border-radius:5px; cursor:pointer;">
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px; margin-bottom:8px;">
+                            <label><input type="checkbox" id="p-post" checked> Create Threads</label>
+                            <label><input type="checkbox" id="p-reply" checked> Post Replies</label>
+                            <label><input type="checkbox" id="p-tag"> Manage Tags</label>
+                            <label><input type="checkbox" id="p-lock"> Lock &amp; Pin</label>
+                            <label><input type="checkbox" id="p-del"> Delete Threads</label>
+                            <label><input type="checkbox" id="p-att"> Mark Attendance</label>
+                            <label><input type="checkbox" id="p-acp"> Admin ACP</label>
+                            <label><input type="checkbox" id="p-owner"> Owner Report</label>
+                        </div>
+                        <button onclick="acpSaveRole()" class="btn btn-emerald" style="width:100%;">Save Role</button>
+                    </div>
+                `);
+                return;
+            }
+
+            // TAB 4: TAGS
+            if (tab === 'tags') {
+                const tagList = db.tags.map((t, i) => `
+                    <div class="acp-list-item">
+                        <span class="tag-badge" style="background:${t.bg};color:${t.text};">${esc(t.name)}</span>
+                        <div style="display:flex; gap:4px;">
+                            <button onclick="acpFillTagEdit(${i})" class="btn btn-white btn-sm">Edit</button>
+                            <button onclick="acpDeleteTag('${esc(t.name)}')" class="btn btn-red btn-sm">Del</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                openModal(`
+                    <div class="modal-header">
+                        <h3 class="modal-title">Quantum RP &mdash; Admin Control Panel</h3>
+                        <button onclick="closeModal()" class="modal-close">&times;</button>
+                    </div>
+                    ${tabsHtml}
+                    <div style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto; margin-bottom:10px;">${tagList}</div>
+                    <div class="acp-box-section">
+                        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Create / Edit Tag</div>
+                        <input type="hidden" id="acp-tag-orig">
+                        <input id="acp-tag-name" type="text" placeholder="Tag label..." class="form-control" style="margin-bottom:8px;">
+                        <div style="display:flex; gap:10px; margin-bottom:8px; font-size:12px; font-weight:600;">
+                            <label style="flex:1;">Badge Color <input id="acp-tag-bg" type="color" value="#dc2626" style="width:100%; height:30px; margin-top:3px;"></label>
+                            <label style="flex:1;">Text Color <input id="acp-tag-text" type="color" value="#ffffff" style="width:100%; height:30px; margin-top:3px;"></label>
+                        </div>
+                        <button onclick="acpSaveTag()" class="btn btn-emerald" style="width:100%;">Save Tag</button>
+                    </div>
+                `);
+                return;
+            }
+
+            // TAB 5: THREADS
+            if (tab === 'threads') {
+                const thRows = db.threads.map(t => {
+                    const tagObj = getTagObj(t.tag);
+                    return `
+                        <div class="acp-list-item">
+                            <div style="min-width:0; flex:1;">
+                                <span class="tag-badge" style="background:${tagObj.bg};color:${tagObj.text};margin-right:4px;">${esc(t.tag)}</span>
+                                <button onclick="closeModal(); navigate('thread', '${t.id}')" class="breadcrumb-link" style="color:#0f172a; font-weight:700;">${esc(t.title)}</button>
+                            </div>
+                            <button onclick="acpDeleteThreadItem('${t.id}')" class="btn btn-red btn-sm">Delete</button>
+                        </div>
+                    `;
+                }).join('') || '<div style="font-size:12px; color:#64748b; text-align:center; padding:14px;">No threads posted yet.</div>';
+
+                openModal(`
+                    <div class="modal-header">
+                        <h3 class="modal-title">Quantum RP &mdash; Admin Control Panel</h3>
+                        <button onclick="closeModal()" class="modal-close">&times;</button>
+                    </div>
+                    ${tabsHtml}
+                    <div style="display:flex; flex-direction:column; gap:6px; max-height:260px; overflow-y:auto;">${thRows}</div>
+                `);
+            }
+        }
+
+        // ============================================================
+        // ACP Action Handlers (Cloud Synced)
+        // ============================================================
+        async function acpUpsertUser() {
+            const name = document.getElementById('acp-assign-user').value.trim();
+            const roleName = document.getElementById('acp-assign-role').value;
+            if (!name) return toast('Enter a username first.', true);
+            const existing = db.users.find(u => u.username.toLowerCase() === name.toLowerCase());
+            const updatedUser = existing
+                ? { ...existing, role: roleName }
+                : { username: name, password: '123', role: roleName, banned: false };
+
+            await cloudSaveUser(updatedUser);
+            renderChrome();
+            openAdminACP('users');
+            toast(`Assigned ${roleName} to ${name}`);
+        }
+
+        async function acpBanByName() {
+            const name = document.getElementById('acp-ban-user').value.trim();
+            if (!name) return toast('Enter a username to ban.', true);
+            if (name.toLowerCase() === 'admin') return toast('Cannot ban root Admin.', true);
+            const existing = db.users.find(u => u.username.toLowerCase() === name.toLowerCase());
+            const bannedUser = existing
+                ? { ...existing, banned: true }
+                : { username: name, password: '123', role: 'Player', banned: true };
+
+            await cloudSaveUser(bannedUser);
+            openAdminACP('users');
+            toast(`Banned user: ${name}`);
+        }
+
+        async function acpChangeRole(username, newRole) {
+            const u = db.users.find(x => x.username === username);
+            if (u) {
+                u.role = newRole;
+                await cloudSaveUser(u);
+                renderChrome();
+                renderPage();
+                openAdminACP('users');
+                toast(`Updated ${username} to ${newRole}`);
+            }
+        }
+
+        async function acpRemoveRole(username) {
+            const u = db.users.find(x => x.username === username);
+            if (u && u.username.toLowerCase() !== 'admin') {
+                u.role = 'Player';
+                await cloudSaveUser(u);
+                renderChrome();
+                renderPage();
+                openAdminACP('users');
+                toast(`Removed role from ${username} (Reset to Player)`);
+            }
+        }
+
+        async function acpToggleBan(username) {
+            const u = db.users.find(x => x.username === username);
+            if (u && u.username.toLowerCase() !== 'admin') {
+                u.banned = !u.banned;
+                await cloudSaveUser(u);
+                openAdminACP('users');
+                toast(u.banned ? `Banned ${username}` : `Unbanned ${username}`);
+            }
+        }
+
+        async function acpDeleteUser(username) {
+            if (username.toLowerCase() === 'admin') return;
+            await cloudDeleteUser(username);
+            openAdminACP('users');
+            toast(`Deleted user ${username}`);
+        }
+
+        function acpFillCatEdit(catId) {
+            const cat = db.categories.find(c => c.id === catId);
+            if (!cat) return;
+            document.getElementById('acp-cat-edit-id').value = cat.id;
+            document.getElementById('acp-cat-title-inp').value = cat.title;
+            document.getElementById('acp-cat-badge-inp').value = cat.badge || '';
+        }
+
+        async function acpSaveCat() {
+            const id = document.getElementById('acp-cat-edit-id').value;
+            const title = document.getElementById('acp-cat-title-inp').value.trim();
+            const badge = document.getElementById('acp-cat-badge-inp').value.trim();
+            if (!title) return toast('Enter a category title.', true);
+
+            if (id) {
+                const existing = db.categories.find(x => x.id === id);
+                if (existing) {
+                    existing.title = title;
+                    existing.badge = badge;
+                    await cloudSaveCategory(existing);
+                }
+            } else {
+                const newCat = {
+                    id: 'cat_' + Date.now(),
+                    title,
+                    badge,
+                    order: db.categories.length + 1,
+                    nodes: []
+                };
+                await cloudSaveCategory(newCat);
+            }
+            renderPage();
+            openAdminACP('categories');
+            toast('Category saved!');
+        }
+
+        async function acpDeleteCat(catId) {
+            await cloudDeleteCategory(catId);
+            renderPage();
+            openAdminACP('categories');
+            toast('Category deleted.');
+        }
+
+        function acpFillNodeEdit(catId, nodeId) {
+            const cat = db.categories.find(c => c.id === catId);
+            const node = cat?.nodes.find(n => n.id === nodeId);
+            if (!node) return;
+            document.getElementById('acp-node-edit-id').value = node.id;
+            document.getElementById('acp-node-cat-sel').value = catId;
+            document.getElementById('acp-node-title-inp').value = node.title;
+            document.getElementById('acp-node-desc-inp').value = node.desc || '';
+            document.getElementById('acp-node-staff-chk').checked = !!node.staffOnly;
+        }
+
+        async function acpSaveNode() {
+            const nodeId = document.getElementById('acp-node-edit-id').value;
+            const catId = document.getElementById('acp-node-cat-sel').value;
+            const title = document.getElementById('acp-node-title-inp').value.trim();
+            const desc = document.getElementById('acp-node-desc-inp').value.trim() || 'Quantum RP | Server | EN #1 section.';
+            const staffOnly = document.getElementById('acp-node-staff-chk').checked;
+            if (!title) return toast('Enter a sub-forum title.', true);
+
+            const targetCat = db.categories.find(c => c.id === catId);
+            if (!targetCat) return;
+
+            if (nodeId) {
+                for (const c of db.categories) {
+                    const had = c.nodes.some(n => n.id === nodeId);
+                    if (had) {
+                        c.nodes = c.nodes.filter(n => n.id !== nodeId);
+                        if (c.id !== targetCat.id) await cloudSaveCategory(c);
+                    }
+                }
+                targetCat.nodes.push({ id: nodeId, title, desc, staffOnly });
+            } else {
+                targetCat.nodes.push({ id: 'node_' + Date.now(), title, desc, staffOnly });
+            }
+            await cloudSaveCategory(targetCat);
+            renderPage();
+            openAdminACP('categories');
+            toast('Sub-forum saved!');
+        }
+
+        async function acpDeleteNode(catId, nodeId) {
+            const cat = db.categories.find(c => c.id === catId);
+            if (cat) {
+                cat.nodes = cat.nodes.filter(n => n.id !== nodeId);
+                await cloudSaveCategory(cat);
+                renderPage();
+                openAdminACP('categories');
+                toast('Sub-forum deleted.');
+            }
+        }
+
+        function acpFillRoleEdit(idx) {
+            const r = db.roles[idx];
+            document.getElementById('acp-role-orig').value = r.name;
+            document.getElementById('acp-role-name').value = r.name;
+            document.getElementById('acp-role-color').value = r.color;
+            document.getElementById('p-post').checked = r.can_post;
+            document.getElementById('p-reply').checked = r.can_reply;
+            document.getElementById('p-tag').checked = r.can_tag;
+            document.getElementById('p-lock').checked = r.can_lock;
+            document.getElementById('p-del').checked = r.can_delete;
+            document.getElementById('p-att').checked = !!r.can_attendance;
+            document.getElementById('p-acp').checked = r.is_admin;
+            document.getElementById('p-owner').checked = !!r.is_owner;
+        }
+
+        async function acpSaveRole() {
+            const orig = document.getElementById('acp-role-orig').value;
+            const name = document.getElementById('acp-role-name').value.trim();
+            if (!name) return toast('Enter a role name.', true);
+            const prev = db.roles.find(r => r.name === orig || r.name === name);
+            const roleObj = {
+                name,
+                color: document.getElementById('acp-role-color').value,
+                rank: prev ? (prev.rank || 3) : 3,
+                can_post: document.getElementById('p-post').checked,
+                can_reply: document.getElementById('p-reply').checked,
+                can_tag: document.getElementById('p-tag').checked,
+                can_lock: document.getElementById('p-lock').checked,
+                can_delete: document.getElementById('p-del').checked,
+                can_attendance: document.getElementById('p-att').checked,
+                is_admin: document.getElementById('p-acp').checked,
+                is_owner: document.getElementById('p-owner').checked
+            };
+            await cloudSaveRole(roleObj, orig);
+            renderChrome();
+            openAdminACP('roles');
+            toast(`Saved role: ${name}`);
+        }
+
+        async function acpDeleteRole(name) {
+            await cloudDeleteRole(name);
+            openAdminACP('roles');
+            toast(`Deleted role: ${name}`);
+        }
+
+        function acpFillTagEdit(idx) {
+            const t = db.tags[idx];
+            document.getElementById('acp-tag-orig').value = t.name;
+            document.getElementById('acp-tag-name').value = t.name;
+            document.getElementById('acp-tag-bg').value = t.bg;
+            document.getElementById('acp-tag-text').value = t.text;
+        }
+
+        async function acpSaveTag() {
+            const orig = document.getElementById('acp-tag-orig').value;
+            const name = document.getElementById('acp-tag-name').value.trim();
+            if (!name) return toast('Enter a tag label.', true);
+            const prev = db.tags.find(t => t.name === orig || t.name === name);
+            const tagObj = {
+                name,
+                bg: document.getElementById('acp-tag-bg').value,
+                text: document.getElementById('acp-tag-text').value,
+                order: prev ? (prev.order || db.tags.length + 1) : db.tags.length + 1
+            };
+            await cloudSaveTag(tagObj, orig);
+            renderPage();
+            openAdminACP('tags');
+            toast(`Saved tag: ${name}`);
+        }
+
+        async function acpDeleteTag(name) {
+            await cloudDeleteTag(name);
+            openAdminACP('tags');
+            toast(`Deleted tag: ${name}`);
+        }
+
+        async function acpDeleteThreadItem(tid) {
+            await cloudDeleteThread(tid);
+            renderPage();
+            openAdminACP('threads');
+            toast('Thread deleted.');
+        }
+
+        // ============================================================
+        // Search Modal
+        // ============================================================
+        function openSearchModal() {
+            openModal(`
+                <div class="modal-header">
+                    <h3 class="modal-title">Search Quantum RP | EN #1</h3>
+                    <button onclick="closeModal()" class="modal-close">&times;</button>
+                </div>
+                <input type="text" oninput="runForumSearch(this.value)" placeholder="Search titles, authors, or content..." class="form-control" style="margin-bottom:10px;">
+                <div id="search-results-box" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto; font-size:12px; color:#64748b;">Type to search threads...</div>
+            `);
+        }
+
+        function runForumSearch(query) {
+            const box = document.getElementById('search-results-box');
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                box.innerHTML = 'Type to search threads...';
+                return;
+            }
+            const results = db.threads.filter(t =>
+                t.title.toLowerCase().includes(q) ||
+                t.author.toLowerCase().includes(q) ||
+                t.body.toLowerCase().includes(q)
+            );
+            if (results.length === 0) {
+                box.innerHTML = 'No matching threads found.';
+                return;
+            }
+            box.innerHTML = results.map(t => {
+                const tagObj = getTagObj(t.tag);
+                return `
+                    <div class="acp-list-item">
+                        <div>
+                            <span class="tag-badge" style="background:${tagObj.bg};color:${tagObj.text};margin-right:4px;">${esc(t.tag)}</span>
+                            <button onclick="closeModal(); navigate('thread', '${t.id}')" class="breadcrumb-link" style="color:#0f172a; font-weight:700;">${esc(t.title)}</button>
+                            <div style="font-size:11px; color:#64748b; margin-top:2px;">by ${esc(t.author)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Expose functions globally for inline onclick handlers
+        Object.assign(window, {
+            navigate,
+            openAuthModal,
+            submitAuth,
+            setActiveUser,
+            openPostModal,
+            submitNewThread,
+            postThreadReply,
+            deleteThread,
+            openStaffModModal,
+            saveStaffMod,
+            openAttendanceModal,
+            refreshAttRadioStyle,
+            addExtraUserToAttendance,
+            saveAttendanceSheet,
+            openAdminACP,
+            acpUpsertUser,
+            acpBanByName,
+            acpChangeRole,
+            acpRemoveRole,
+            acpToggleBan,
+            acpDeleteUser,
+            acpFillCatEdit,
+            acpSaveCat,
+            acpDeleteCat,
+            acpFillNodeEdit,
+            acpSaveNode,
+            acpDeleteNode,
+            acpFillRoleEdit,
+            acpSaveRole,
+            acpDeleteRole,
+            acpFillTagEdit,
+            acpSaveTag,
+            acpDeleteTag,
+            acpDeleteThreadItem,
+            openSearchModal,
+            runForumSearch,
+            closeModal,
+            toast
+        });
+
+        // Initial render + start real-time cloud sync
+        renderChrome();
+        renderPage();
+        initCloudSync();
+    </script>
+</body>
+</html>
